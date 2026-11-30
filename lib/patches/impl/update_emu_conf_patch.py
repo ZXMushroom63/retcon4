@@ -27,7 +27,7 @@ class UpdateEmuConfPatch(BasePatch):
                         out.append(f"account_name={global_conf["Username"]}")
                         out.append("")
                         ND = True
-                if qLn.startswith("enable_experimental_overlay="):
+                elif qLn.startswith("enable_experimental_overlay="):
                     if not OD:
                         out.append(f"enable_experimental_overlay={int(game_conf["Settings"]["GbeOverlay"])}")
                         out.append("")
