@@ -193,6 +193,9 @@
             const launchBtn = document.createElement("button");
             launchBtn.classList.add("launch_btn");
             launchBtn.innerText = text;
+            launchBtn.addEventListener("mouseover", ()=>{
+                document.activeElement.blur();
+            });
             launchBtn.addEventListener("click", async () => {
                 if (launchBtn.classList.contains("disabled")) {
                     await window.pywebview.api.close_async(
