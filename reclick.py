@@ -35,6 +35,7 @@ perfstage("before imports")
 import lib.zx_packaging as zx_packaging
 import lib.zx_launching as zx_launching
 import lib.zx_modding as zx_modding
+import lib.zx_netsvc as zx_netsvc
 import lib.settings.zx_settings as zx_settings
 import lib.utils as utils
 perfstage("imports")
@@ -63,6 +64,9 @@ class Interop:
 
     def read_gameconf(self, cfgPath):
         return zx_settings.read_gameconf(cfgPath)
+    
+    def build_hashmap(self, cfgPath):
+            return zx_netsvc.build_cwd_hashmap(cfgPath)
     
     def write_gameconf(self, cfgPath, obj):
         return zx_settings.write_gameconf(cfgPath, obj)

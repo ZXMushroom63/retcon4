@@ -161,6 +161,7 @@
         <script src="web/scripts/search.js"></script>
 
         <script>
+            let BLOCKING = [];
             let games = (globalThis.games = {});
             let modprofiles = (globalThis.modprofiles = {});
             let games_internal = (globalThis.games_internal = []);
@@ -230,6 +231,9 @@
                     document.activeElement.blur();
                 });
                 launchBtn.addEventListener("click", async () => {
+                    if (BLOCKING.includes(cfgPath)) {
+                        return;
+                    }
                     if (launchBtn.classList.contains("disabled")) {
                         await window.pywebview.api.close_async(games[cfgPath]);
                         launchBtn.blur();
