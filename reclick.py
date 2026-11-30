@@ -114,4 +114,5 @@ def on_closed():
 window = webview.create_window("retcon4", "app.html", js_api=Interop(), frameless=False)
 window.events.closed += on_closed
 perfstage("WebView init")
-webview.start(debug=False if len(sys.argv) > 0 else True)
+webview.settings['OPEN_DEVTOOLS_IN_DEBUG'] = False
+webview.start(debug=True, http_server=False)

@@ -169,7 +169,7 @@ searchbox.addEventListener("keydown", (e) => {
     }
 });
 window.addEventListener("keydown", (e) => {
-    if ((e.key.length !== 1) || e.ctrlKey || e.altKey || e.metaKey) {
+    if ((e.key.length !== 1) || e.ctrlKey || e.altKey || e.metaKey || e.key === "`") {
         return;
     }
     if (![window, document.documentElement, document.body].includes(e.target) && !["SELECT", "BUTTON"].includes(e.target.tagName)) {
@@ -181,7 +181,7 @@ window.addEventListener("keydown", (e) => {
     searchbox.focus();
     searchbox.value = e.key;
     searchbox.dispatchEvent(new InputEvent("input"));
-}, true);
+});
 
 window.addEventListener("keydown", (e) => {
     if (![window, document.documentElement, document.body].includes(e.target) && !["SELECT", "BUTTON"].includes(e.target.tagName)) {
@@ -219,4 +219,4 @@ window.addEventListener("keydown", (e) => {
     redraw_games();
     cont.scrollTop = (document.querySelector(".game.selected").offsetTop + 33 + 16) - (cont.clientHeight / 2);
     // base 16px + serch 32px - each(1px border + 8px padding + 24px content - 16px? margin)
-}, true);
+});

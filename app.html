@@ -13,7 +13,8 @@
         <h1 id="title" class="glowy">retcon4</h1>
     </div>
     <div id="repatch_section">
-        <button id="repatch_btn">Virtual LAN Fix</button>
+        <button id="uplink_btn">p2p</button>
+        <button id="repatch_btn">vLAN Fix</button>
         <span style="float: right">
             Network Interface:
             <select data-setting="HostAddress">
@@ -108,12 +109,18 @@
 
     <div id="devlogs">RECLICK v4</div>
 
+    <xterm-terminal id="retcli"></xterm-terminal>
+
+    <script src="web/xterm/xterm.min.js"></script>
+    <script src="web/xterm/xterm-addon-fit.js"></script>
+    <script src="web/xterm/xterm-readline.js"></script>
     <script src="web/scripts/lib/colorops.js"></script>
     <script src="web/scripts/lib/valueshim.js"></script>
     <script src="web/scripts/lib/logging.js"></script>
     <script src="web/scripts/update_nic_list.js"></script>
     <script src="web/scripts/loading.js"></script>
     <script src="web/scripts/loading_game.js"></script>
+    <script src="web/scripts/retclihost.js"></script>
     <script src="web/scripts/search.js"></script>
 
     <script>
