@@ -3,7 +3,7 @@ import json
 from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
-from lib.utils import get_vk_icd_files
+from lib.utils import get_vk_icd_files, make_tags, mk_tags_operator, find_cwd_appid
 import inspect
 readDir = Path(".")
 
@@ -69,13 +69,17 @@ def fixup_gameconf(__obj, gamefile):
     _obj = __obj.copy()
     if not "Settings" in _obj:
         _obj["Settings"] = {}
-    _obj["Settings"] = internal_fixup_conf(_obj["Settings"], GAMESETTING_DEFINITIONS, gamefile)
+    _obj["Settings"] = internal_fixup_conf(_obj["Settings"], GAMESETTING_DEFINITIONS, Path(gamefile.name))
+    if _obj["Settings"]["RefreshTags"]:
+        _obj["AppID"] = find_cwd_appid(gamefile.parent)
+        _obj["Tags"] = make_tags(mk_tags_operator(gamefile.parent, _obj["AppID"]))
+        _obj["Settings"]["RefreshTags"] = False
     return _obj
 
 def write_gameconf(configPath, obj):
     if obj is None:
         return
-    fixed_ver = fixup_gameconf(obj, Path(obj["GamePath"]))
+    fixed_ver = fixup_gameconf(obj, Path(Path(configPath).parent.joinpath(obj["GamePath"])))
     with open(configPath, "w") as f:
         f.write(json.dumps(fixed_ver, indent=2))
     return fixed_ver
@@ -85,8 +89,9 @@ def read_gameconf(configPath):
     try:
         with open(configPath) as f:
             out.update(json.loads(f.read()))
-            out = fixup_gameconf(out, Path(out["GamePath"]))
-    except:
+            out = fixup_gameconf(out, Path(Path(configPath).parent.joinpath(out["GamePath"])))
+    except Exception as e:
+        print(e)
         return None
     return out
 
@@ -259,6 +264,15 @@ Setting(
 
 Setting(
     "NoHwAccel",
+    GAMESETTING_DEFINITIONS,
+    "bool",
+    lambda x: True,
+    lambda gamefile: False,
+    lambda x: x
+)
+
+Setting(
+    "RefreshTags",
     GAMESETTING_DEFINITIONS,
     "bool",
     lambda x: True,

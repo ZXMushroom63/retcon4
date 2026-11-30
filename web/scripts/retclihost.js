@@ -1,3 +1,5 @@
+let currentOp = null;
+const RETP2P_OPERATORS = {};
 class XtermElement extends HTMLElement {
     constructor() {
         super();
@@ -37,8 +39,19 @@ class XtermElement extends HTMLElement {
         this.term.loadAddon(this.readline);
 
         this.term.options.linkHandler = {
-            activate: (event, text) => {
-                console.log(text);
+            activate: async (event, text) => {
+                const parts = text.split(":");
+                if (currentOp || !RETP2P_OPERATORS[parts[0]]) {
+                    return;
+                }
+
+                this.term.clear();
+                currentOp = RETP2P_OPERATORS[parts[0]](this, ...parts.slice(1));
+                await currentOp;
+                currentOp = null;
+                await sleep(0);
+                this.term.clear();
+                retP2P_startpage();
             },
             allowNonHttpProtocols: true
         };
@@ -66,17 +79,23 @@ class XtermElement extends HTMLElement {
 customElements.define('xterm-terminal', XtermElement);
 var conTimeout = null;
 var inited = false;
-function toggle_terminal() {
-    if (!inited) {
-        inited = true;
-        command_loop();
-    }
+function close_terminal() {
     if (document.documentElement.classList.contains("in_terminal")) {
         document.documentElement.classList.remove("in_terminal");
         clearTimeout(conTimeout);
         conTimeout = setTimeout(() => {
             document.querySelector("#retcli").style.visibility = "hidden";
+            document.querySelector("#retcli").blur();
         }, 200);
+    }
+}
+function toggle_terminal() {
+    if (!inited) {
+        inited = true;
+        retP2P_startpage();
+    }
+    if (document.documentElement.classList.contains("in_terminal")) {
+        close_terminal();
         return;
     }
     clearTimeout(conTimeout);
@@ -91,20 +110,36 @@ addEventListener("keydown", (e) => {
         e.stopPropagation();
         e.preventDefault();
     }
+    if (e.key === "Escape") {
+        close_terminal();
+    }
 }, true);
-async function command_loop() {
+RETP2P_OPERATORS["download"] = async function retP2P_download(retp2p) {
+    const term = retp2p.term;
+    const rl = retp2p.readline;
+    const exp = await rl.read('Insert retcon4 repo IP: ');
+}
+RETP2P_OPERATORS["serverhost"] = async function retP2P_serverhost(retp2p) {
+    const term = retp2p.term;
+    const rl = retp2p.readline;
+    term.writeln(`> serverhost`);
+    await sleep(10);
+    term.writeln(`Building hash tables for games directory...`);
+}
+function retP2P_startpage() {
     const rl = document.querySelector("#retcli").readline;
     const term = document.querySelector("#retcli").term;
-    term.writeln('██████████████████████');
-    term.writeln('██ retcon4 terminal ██');
-    term.writeln('██████████████████████');
-    term.writeln('██ AVAILABLE COMMANDS: (click to run, or type)');
-    term.writeln(`██ \x1b]8;;download\x07download\x1b]8;;\x07`);
-    term.writeln(`██ \x1b]8;;serverhost\x07serverhost\x1b]8;;\x07`);
-    while (true) {
-        const exp = await rl.read('+ ');
-        rl.println('You entered: ' + exp);
-    }
+    term.writeln('█▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀█');
+    term.writeln('█ retcon4 terminal █');
+    term.writeln('█▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄█');
+    term.writeln('█');
+    term.writeln('█  AVAILABLE COMMANDS: (click to run, or type)');
+    term.writeln(`█  \x1b]8;;download\x07download\x1b]8;;\x07`);
+    term.writeln(`█  \x1b]8;;serverhost\x07serverhost\x1b]8;;\x07`);
+    // while (true) {
+    //     const exp = await rl.read('+ ');
+    //     rl.println('You entered: ' + exp);
+    // }
 }
 document.querySelector("#uplink_btn").addEventListener("click", () => {
     toggle_terminal();
