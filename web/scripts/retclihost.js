@@ -135,29 +135,26 @@ RETP2P_OPERATORS["download"] = async function retP2P_download(retp2p) {
     BLOCKING = ["exampl.json"]; //game that is downloaded
 }
 RETP2P_OPERATORS["serverhost"] = async function retP2P_serverhost(retp2p) {
+    const PORT = 1337;
     const term = retp2p.term;
     const rl = retp2p.readline;
     term.writeln(`> serverhost`);
     await sleep(50);
-    term.writeln(`Building hash tables for games directory... (may take a while!)`);
-    term.writeln(`NOTE: DO NOT LAUNCH ANYTHING`);
-    term.writeln(`[ null ]`);
-    const gamekeys = Object.entries(games).filter(ent => ent[1].Settings.AllowServing || true).map(ent => ent[0]);
-    const hashmaps = {};
-    if (checkInvalidRunningGames(gamekeys)) {
-        return;
+    term.writeln(`sharing all files in ./server-public`);
+    term.writeln(`.7z files in any directory will be hardlinked to exist in ./server-public,`);
+    term.writeln(`  they are safe to delete.`);
+    await sleep(50);
+    await window.pywebview.api.start_netsvc(PORT);
+    while (true) {
+        const exp = await rl.read(`type 'exit' to terminate the server] `);
+        if (exp.toLowerCase().trim() === "exit") {
+            break;
+        } else {
+            term.write('\x1b[1A\x1b[2K\r');
+        }
     }
-    BLOCKING = [...gamekeys];
-    for (let i = 0; i < gamekeys.length; i++) {
-        const currentKey = gamekeys[i];
-        hashmaps[currentKey] = await pywebview.api.build_hashmap(currentKey);
-        term.write('\x1b[1A\x1b[2K\r');
-        term.writeln(`[ processing map for: ${games[currentKey].Settings.DisplayName}; steamid: ${games[currentKey].AppID || "N/A"} ]`);
-        await sleep(500);
-    }
+    await window.pywebview.api.stop_netsvc();
 
-    //server exit
-    BLOCKING = [];
 }
 function retP2P_startpage() {
     const rl = document.querySelector("#retcli").readline;
@@ -171,10 +168,6 @@ function retP2P_startpage() {
     term.writeln(`█  \x1b]8;;download\x07download\x1b]8;;\x07                                      █`);
     term.writeln(`█  \x1b]8;;serverhost\x07serverhost\x1b]8;;\x07                                    █`);
     term.writeln('█▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄█');
-    // while (true) {
-    //     const exp = await rl.read('+ ');
-    //     rl.println('You entered: ' + exp);
-    // }
 }
 document.querySelector("#uplink_btn").addEventListener("click", () => {
     toggle_terminal();
