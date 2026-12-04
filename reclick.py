@@ -79,8 +79,13 @@ class Interop:
     def stop_netsvc(self):
         return zx_netsvc.stop_netsvc()
     
-    def zstd_fetchtext(self, url):
-        return zx_netsvc.zstd_fetch(url, True)
+    def download(self, ip, port, path, destination):
+        from lib.aioquic.http3_client import download
+        return download(ip, port, path, str(root.joinpath("server-public").joinpath(destination).absolute()), window, False)
+    
+    def fetch_text(self, ip, port, path):
+        from lib.aioquic.http3_client import fetch_text
+        return fetch_text(ip, port, path, False)
     
     def write_gameconf(self, cfgPath, obj):
         return zx_settings.write_gameconf(cfgPath, obj)

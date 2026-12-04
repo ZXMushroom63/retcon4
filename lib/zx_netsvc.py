@@ -45,7 +45,8 @@ def start_netsvc(port, window, root):
         return
     from aioquic.quic.configuration import QuicConfiguration
     from aioquic.h3.connection import H3_ALPN, H3Connection
-    import lib.aioquic.http3_server
+    from lib.aioquic.http3_server import setStaticDir
+    setStaticDir(root.joinpath("server-public"))
     os.makedirs(root.joinpath("server-public"), exist_ok=True)
     configuration = QuicConfiguration(
         is_client=False,
