@@ -40,6 +40,8 @@ import lib.settings.zx_settings as zx_settings
 import lib.utils as utils
 perfstage("imports")
 
+window = None
+
 class Interop:
     def get_library(self):
         return zx_packaging.get_games()
@@ -66,7 +68,24 @@ class Interop:
         return zx_settings.read_gameconf(cfgPath)
     
     def build_hashmap(self, cfgPath):
-            return zx_netsvc.build_cwd_hashmap(cfgPath)
+        return zx_netsvc.build_cwd_hashmap(cfgPath)
+    
+    def networking_supported(self):
+        return zx_netsvc.networking_supported()
+    
+    def start_netsvc(self, port):
+        return zx_netsvc.start_netsvc(port, window, root)
+    
+    def stop_netsvc(self):
+        return zx_netsvc.stop_netsvc()
+    
+    def download(self, ip, port, path, destination):
+        from lib.aioquic.http3_client import download
+        return download(ip, port, path, str(root.joinpath("server-public").joinpath(destination).absolute()), window, False)
+    
+    def fetch_text(self, ip, port, path):
+        from lib.aioquic.http3_client import fetch_text
+        return fetch_text(ip, port, path, False)
     
     def write_gameconf(self, cfgPath, obj):
         return zx_settings.write_gameconf(cfgPath, obj)
@@ -107,11 +126,11 @@ class Interop:
         except:
             return False
 
-
 def on_closed():
     k = zx_launching.config_pid_map.keys()
     for key in k:
         zx_launching.config_pid_map[key] = False
+    zx_netsvc.stop_netsvc()
     time.sleep(1.0)
     print("Goodbye")
 
@@ -119,4 +138,4 @@ window = webview.create_window("retcon4", "app.html", js_api=Interop(), frameles
 window.events.closed += on_closed
 perfstage("WebView init")
 webview.settings['OPEN_DEVTOOLS_IN_DEBUG'] = False
-webview.start(debug=True, http_server=False)
+webview.start(debug=True, http_server=True)

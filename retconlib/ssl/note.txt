@@ -1,0 +1,11 @@
+oh no! my private key is publicised in a github repo!
+
+whatever will i do to fix my security??
+
+Options:
+  A: switch to http and transmit credit card info
+  B: open up an unencrypted telnet server on port 23 with port forwarding
+  C: use '4' as my new private key /ref
+  D: verify my age so that I can get an accurate 3D model of my face in the next monthly data breach
+
+OPSEC LEVEL: ANONYMOUS
