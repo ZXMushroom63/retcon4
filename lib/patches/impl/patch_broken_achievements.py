@@ -2,7 +2,7 @@ from pathlib import Path
 import json
 from lib.patches.base_patch import BasePatch
 
-class PhotonHostPatch(BasePatch):
+class PatchBrokenAchievements(BasePatch):
     def patch_impl(self, search_dir, global_conf, game_conf) -> bool:
         print("Patching broken achievements.json...")
         paths = list(search_dir.rglob("achievements.json"))
