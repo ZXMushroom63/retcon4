@@ -177,6 +177,15 @@ Setting(
 )
 
 Setting(
+    "ProfilePicture",
+    MAINSETTING_DEFINITIONS,
+    "str",
+    lambda _: True,
+    lambda _: "",
+    lambda x: x.strip()
+)
+
+Setting(
     "ReplaceEmulators",
     MAINSETTING_DEFINITIONS,
     "bool",

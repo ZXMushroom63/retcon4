@@ -4,7 +4,7 @@ from lib.patches.base_patch import BasePatch
 
 class UpdateEmuPatch(BasePatch):
     def patch_impl(self, search_dir, global_conf, game_conf) -> bool:
-        if not global_conf["ReplaceSteamAPI"]:
+        if not global_conf["ReplaceEmulators"]:
             return False
         EMU_DLLS = [
             "steam_api.dll",

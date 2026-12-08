@@ -39,6 +39,19 @@ button:active {
     filter: saturate(25) brightness(0.47) contrast(1.8)
         hue-rotate(var(--hueOffset)) brightness(7);
 }
+.retain {
+    filter: brightness(calc(1 / 7))  hue-rotate(calc(-1 * var(--hueOffset)))  contrast(calc(1 / 1.8))  brightness(calc(1 / 0.47))  saturate(calc(1 / 25));
+}
+
+canvas {
+    filter: brightness(calc(1 / 7))  hue-rotate(calc(-1 * var(--hueOffset)))  contrast(calc(1 / 1.8))  brightness(calc(1 / 0.47))  saturate(calc(1 / 25));
+    border: 1px solid grey;
+    position: relative;
+    z-index: 99999999999999999999;
+    margin-top: -24px;
+    top: 24px;
+    background-color: black;
+}
 
 :root.no_shaders .crt {
     filter: brightness(1.5);
