@@ -6,15 +6,16 @@ class UpdateEmuPatch(BasePatch):
     def patch_impl(self, search_dir, global_conf, game_conf) -> bool:
         if not global_conf["ReplaceSteamAPI"]:
             return False
-        GSE_FORK_DLLS = [
+        EMU_DLLS = [
             "steam_api.dll",
             "steam_api64.dll",
             "steamclient.dll",
             "steamclient64.dll",
+            "EOSSDK-Win64-Shipping.dll",
         ]
 
         CT = 0
-        for DLL in GSE_FORK_DLLS:
+        for DLL in EMU_DLLS:
             nodes = list(search_dir.rglob(DLL))
             for node in nodes:
                 strNode = str(node)

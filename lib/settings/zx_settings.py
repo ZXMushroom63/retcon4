@@ -177,11 +177,11 @@ Setting(
 )
 
 Setting(
-    "ReplaceSteamAPI",
+    "ReplaceEmulators",
     MAINSETTING_DEFINITIONS,
     "bool",
     lambda _: True,
-    lambda _: True,
+    lambda _: False,
     lambda x: x
 )
 

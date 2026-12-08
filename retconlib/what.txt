@@ -1,1 +1,5 @@
 these are Goldberg DDLs with the LAN-only firewall stripped out to make multiplayer way easier
+
+EOSSDK-Win64-Shipping.dll:
+a custom build of https://github.com/anishgoyal1108/EOS-Reimagined (commit: d714e196687f3f9d029221ec4f2993be2749bf0d)
+that hardcodes the tcp mesh port address to be 55790 rather than ephemeral, to make it stable over firewalls
