@@ -52,6 +52,8 @@ def start_netsvc(port, window, root):
         is_client=False,
         alpn_protocols=H3_ALPN,
     )
+    configuration.initial_max_data = 10485760
+    configuration.initial_max_stream_data_bidi_local = 5242880
     ssl_cert_dir = root.joinpath("retconlib").joinpath("ssl")
     configuration.load_cert_chain(
         certfile=ssl_cert_dir.joinpath("cert.pem"),
