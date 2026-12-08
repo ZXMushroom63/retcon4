@@ -136,9 +136,10 @@ function lerp(a, b, k) {
 let prevTotalBytes = 0;
 let prevTime = 0;
 let avgSpeedBytes = 0;
-globalThis.MONITOR_DOWNLOADS = function (totalBytes) {
+let contentLength = 1;
+globalThis.MONITOR_DOWNLOADS = function (totalBytes, _contentLength) {
     const now = Date.now();
-
+    contentLength = _contentLength;
     if (prevTime === 0) {
         prevTotalBytes = totalBytes;
         prevTime = now;
@@ -169,11 +170,14 @@ RETP2P_OPERATORS["download"] = async function retP2P_download(retp2p, ip, downlo
     if (downloadTarget) {
         term.writeln("");
         term.writeln("");
+        term.writeln("");
         downloadAnimator = setInterval(() => {
             term.write('\x1b[1A\x1b[2K\r');
             term.write('\x1b[1A\x1b[2K\r');
-            term.writeln(`speed: ${Math.floor(avgSpeedBytes)} bytes/s`);
-            term.writeln(`total downloaded: ${prevTotalBytes}`);
+            term.write('\x1b[1A\x1b[2K\r');
+            term.writeln(`speed: ${(Math.floor(avgSpeedBytes)/(1024**2)).toFixed(3)} MiB/s`);
+            term.writeln(`progress: ${(prevTotalBytes/(1024**2)).toFixed(3)} MiB out of ${(contentLength/(1024**2)).toFixed(3)} MiB`);
+            term.writeln(`percentage: ${(prevTotalBytes/contentLength*100).toFixed(2)}%`);
         }, 1000);
         try {
             const res = await window.pywebview.api.download(exp, RETSERVER_PORT, "/" + downloadTarget, downloadTarget);

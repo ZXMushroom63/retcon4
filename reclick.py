@@ -80,12 +80,10 @@ class Interop:
         return zx_netsvc.stop_netsvc()
     
     def download(self, ip, port, path, destination):
-        from lib.aioquic.http3_client import download
-        return download(ip, port, path, str(root.joinpath("server-public").joinpath(destination).absolute()), window, False)
+        return zx_netsvc.download(ip, port, path, root.joinpath("server-public").joinpath(destination).absolute(), window)
     
     def fetch_text(self, ip, port, path):
-        from lib.aioquic.http3_client import fetch_text
-        return fetch_text(ip, port, path, False)
+        return zx_netsvc.fetch_text(ip, port, path)
     
     def write_gameconf(self, cfgPath, obj):
         return zx_settings.write_gameconf(cfgPath, obj)
