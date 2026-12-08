@@ -7,10 +7,14 @@ class PatchBrokenAchievements(BasePatch):
         print("Patching broken achievements.json...")
         paths = list(search_dir.rglob("achievements.json"))
         for path in paths:
+            if not path.parent.name == "steam_settings":
+                continue
             new = []
-            alist = json.load(open(path, "r"))
+            alist = json.load(open(path, "r", encoding="utf-8"))
+            if not isinstance(alist, list):
+                continue
             for a in alist:
-                new = a
+                #print(f"+ patching achievement: {a["displayName"]}")
                 if isinstance(a["displayName"], dict):
                     if "english" in a["displayName"]:
                         a["displayName"] = a["displayName"]["english"]
@@ -23,5 +27,6 @@ class PatchBrokenAchievements(BasePatch):
                         a["description"] = "fallback description"
                 if not "name" in a:
                     a["name"] = a["displayName"]
-            json.dump(new, open(path, "w"))
+                new.append(a)
+            json.dump(new, open(path, "w", encoding="utf-8"))
         return True
