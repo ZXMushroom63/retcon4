@@ -139,8 +139,12 @@ def _normalize_path(path):
         path = "/" + path
     return quote(path, safe="/%:@!$&'()*+,;=-._~")
 
-_executor = ThreadPoolExecutor(2)
 
+# todo: download one target per host, re-evaluate queue after each finished download
+active_connections = []
+cart = []
+
+_executor = ThreadPoolExecutor(2)
 def download(ip, port, path, destination, window):
     timeout=30
     chunk_size=65536
@@ -149,6 +153,7 @@ def download(ip, port, path, destination, window):
     tmp_path = out_path.with_name(f".{out_path.name}.tmp")
 
     conn = http.client.HTTPConnection(str(ip), int(port), timeout=timeout)
+    active_connections.append(conn)
     try:
         conn.request(
             "GET",
