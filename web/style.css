@@ -42,8 +42,10 @@ button:active {
 .retain {
     filter: brightness(calc(1 / 7))  hue-rotate(calc(-1 * var(--hueOffset)))  contrast(calc(1 / 1.8))  brightness(calc(1 / 0.47))  saturate(calc(1 / 25));
 }
-
-canvas {
+:root.in_terminal canvas[data-setting=ProfilePicture] {
+    z-index: 1;
+}
+canvas[data-setting=ProfilePicture] {
     filter: brightness(calc(1 / 7))  hue-rotate(calc(-1 * var(--hueOffset)))  contrast(calc(1 / 1.8))  brightness(calc(1 / 0.47))  saturate(calc(1 / 25));
     border: 1px solid grey;
     position: relative;

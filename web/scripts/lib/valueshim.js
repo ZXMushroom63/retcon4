@@ -41,6 +41,9 @@ HTMLCanvasElement.prototype.request_load_steampfp = function (x) {
             });
             im_preview.src = this.get_value();
             URL.revokeObjectURL(objUrl);
+            if (this.onblur) {
+                this.onblur(null);
+            }
         });
         im.src = objUrl;
     });

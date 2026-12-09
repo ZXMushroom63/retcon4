@@ -240,6 +240,7 @@ function retP2P_startpage() {
     term.writeln('█▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀█');
     term.writeln('█ retcon4 terminal █');
     term.writeln('█▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄█');
+    term.writeln('(press ~ to exit!)');
     term.writeln('');
     term.writeln('█▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀█');
     term.writeln('█  AVAILABLE COMMANDS: (click to run, or type)   █');
