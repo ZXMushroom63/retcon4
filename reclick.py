@@ -131,9 +131,19 @@ def on_closed():
     zx_netsvc.stop_netsvc()
     time.sleep(1.0)
     print("Goodbye")
+    
+def on_closing():
+    from lib.zx_netsvc import server
+    if server is not None:
+        window.evaluate_js(
+            "alert('[!] retcon4 server is running');"
+        )
+        return False
+    return True
 
 window = webview.create_window("retcon4", "app.html", js_api=Interop(), frameless=False)
 window.events.closed += on_closed
+window.events.closing += on_closing
 perfstage("WebView init")
 webview.settings['OPEN_DEVTOOLS_IN_DEBUG'] = False
 webview.start(debug=True, http_server=True)
