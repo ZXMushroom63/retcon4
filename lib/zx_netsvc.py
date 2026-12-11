@@ -12,6 +12,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 import http.client
 import time
+from lib.utils import root
 
 server = None
 server_thread = None
@@ -92,7 +93,7 @@ class AppHTTPRequestHandler(BaseHTTPRequestHandler):
     def log_message(self, format: str, *args) -> None:
         pass
 
-def start_netsvc(port, window, root):
+def start_netsvc(port, window):
     global server, server_thread
     if server is not None:
         return

@@ -6,6 +6,13 @@ import psutil
 import socket
 import hashlib
 from pathlib import Path
+import threading
+from typing import Any, Callable, Iterable
+
+root = Path(__file__).resolve().parent.parent #utils.py -> lib -> retcon4
+
+def make_thread(func: Callable[..., Any], args: Iterable[Any] = ()) -> threading.Thread:
+    return threading.Thread(target=func, args=tuple(args))
 
 def datenow():
     return int(time.time() * 1000)
@@ -61,6 +68,15 @@ def get_nics():
             if addr.family == socket.AF_INET:
                 out[interface_name].append(addr.address)
     return out
+
+def get_broadcast_map():
+    mapper = {}
+    interfaces = psutil.net_if_addrs()
+    for interface_name, address_list in interfaces.items():
+        for addr in address_list:
+            if addr.family == socket.AF_INET:
+                mapper[addr.address] = addr.broadcast
+    return mapper
 
 def passthrough(x):
     return x

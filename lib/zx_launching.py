@@ -6,10 +6,11 @@ import sys
 import shutil
 import lib.settings.zx_settings as zx_settings
 from lib.patches.patches import patch_path
+from lib.utils import root
 
 config_pid_map = {}
 
-def launch_game(configPath, root, overrideArgs):
+def launch_game(configPath, overrideArgs):
     global config_pid_map
     global_conf = zx_settings.read_cfg()
     config = zx_settings.read_gameconf(configPath)

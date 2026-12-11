@@ -8,6 +8,7 @@
 
 html {
     --hueOffset: 0deg;
+    overflow: hidden;
 }
 
 button {

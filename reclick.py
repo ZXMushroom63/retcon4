@@ -3,10 +3,9 @@ import sys
 import time
 from pathlib import Path
 import subprocess
-from lib.utils import get_vk_icd_files, datenow, perfstage
+from lib.utils import get_vk_icd_files, datenow, perfstage, root
 
 sys.path.append(Path(__file__).resolve().parent.joinpath("lib"))  # fix imports
-root = Path(__file__).resolve().parent
 
 try:
     import webview
@@ -36,6 +35,7 @@ import lib.zx_packaging as zx_packaging
 import lib.zx_launching as zx_launching
 import lib.zx_modding as zx_modding
 import lib.zx_netsvc as zx_netsvc
+import lib.zx_netpeer as zx_netpeer
 import lib.settings.zx_settings as zx_settings
 import lib.utils as utils
 perfstage("imports")
@@ -50,7 +50,7 @@ class Interop:
         zx_packaging.update_games_internal()
 
     def launch_async(self, configPath, overrideArgs):
-        zx_launching.launch_game(configPath, root, overrideArgs)
+        zx_launching.launch_game(configPath, overrideArgs)
 
     def close_async(self, config_obj):
         zx_launching.close_game(config_obj)
@@ -73,17 +73,11 @@ class Interop:
     def networking_supported(self):
         return zx_netsvc.networking_supported()
     
-    def start_netsvc(self, port):
-        return zx_netsvc.start_netsvc(port, window, root)
-    
-    def stop_netsvc(self):
-        return zx_netsvc.stop_netsvc()
-    
-    def download(self, ip, port, path, destination):
-        return zx_netsvc.download(ip, port, path, root.joinpath("server-public").joinpath(destination).absolute(), window)
-    
-    def fetch_text(self, ip, port, path):
-        return zx_netsvc.fetch_text(ip, port, path)
+    def start_netsvc(self):
+        zx_netpeer.start_server(window)
+
+    def pt1_command_handler(self, cmd):
+        zx_netpeer.handle_cli(cmd)
     
     def write_gameconf(self, cfgPath, obj):
         return zx_settings.write_gameconf(cfgPath, obj)
