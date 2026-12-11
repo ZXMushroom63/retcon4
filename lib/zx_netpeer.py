@@ -310,6 +310,8 @@ def patch_qbt_config(confpath):
         config["GUI"] = {}
     if not "Application" in config:
         config["Application"] = {}
+    if not "Network" in config:
+        config["Network"] = {}
     if not "AddNewTorrentDialog" in config:
         config["AddNewTorrentDialog"] = {}
     if not "Preferences" in config:
@@ -317,9 +319,11 @@ def patch_qbt_config(confpath):
     config["BitTorrent"]["Session\\DHTEnabled"] = "false"
     config["BitTorrent"]["Session\\PeXEnabled"] = "false"
     config["BitTorrent"]["MergeTrackersEnabled"] = "true"
+    config["BitTorrent"]["Session\Port"] = "64265"
     config["BitTorrent"]["Session\\InterfaceAddress"] = netif_ipv4
     config["AddNewTorrentDialog"]["Enabled"] = "false"
     config["GUI"]["Log\\Enabled"] = "true"
+    config["Network"]["PortForwardingEnabled"] = "false"
     config["GUI"]["Notifications\\Enabled"] = "false"
     config["Application"]["InstanceName"] = "retcon4 torrenting"
     config["Preferences"]["Advanced\confirmTorrentDeletion"] = "false"
