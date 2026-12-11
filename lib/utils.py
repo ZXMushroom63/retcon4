@@ -54,8 +54,8 @@ def make_tags(tags_dict):
     return out
 
 def mk_steam_uuid():
-    STEAMID = "7656"
-    for i in range(13):
+    STEAMID = "76561198"
+    for i in range(9):
         STEAMID += str(random.randint(0, 9))
     return STEAMID
 

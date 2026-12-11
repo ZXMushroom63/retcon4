@@ -135,7 +135,7 @@ Setting(
     "SteamID",
     MAINSETTING_DEFINITIONS,
     "str",
-    lambda x: len(x) == 17 and x.startswith("7656"),
+    lambda x: len(x) == 17 and x.startswith("76561198"),
     mk_steam_uuid,
     passthrough
 )
