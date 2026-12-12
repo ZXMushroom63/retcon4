@@ -263,6 +263,15 @@ Setting(
 )
 
 Setting(
+    "SteamVoice",
+    GAMESETTING_DEFINITIONS,
+    "bool",
+    lambda x: True,
+    lambda gamefile: False,
+    lambda x: x
+)
+
+Setting(
     "Arguments",
     GAMESETTING_DEFINITIONS,
     "str",

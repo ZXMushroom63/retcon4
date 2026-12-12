@@ -16,6 +16,7 @@ class UpdateEmuConfPatch(BasePatch):
             ND = False
             OD = False
             SD = False
+            VC = False
             for ln in dt:
                 qLn = ln.strip()
 
@@ -32,6 +33,11 @@ class UpdateEmuConfPatch(BasePatch):
                         out.append(f"enable_experimental_overlay={int(game_conf["Settings"]["GbeOverlay"])}")
                         out.append("")
                         OD = True
+                elif qLn.startswith("enable_voice_chat="):
+                    if not VC:
+                        out.append(f"enable_voice_chat={int(game_conf["Settings"]["SteamVoice"])}")
+                        out.append("")
+                        VC = True
                 elif qLn.startswith("account_steamid="):
                     if not SD:
                         out.append(f"account_steamid={global_conf["SteamID"]}")
