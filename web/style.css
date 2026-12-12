@@ -188,6 +188,8 @@ body {
     justify-self: center;
     margin-right: auto;
     font-family: monospace;
+    transform: scale(0.98);
+    filter: url(#pixelate);
 }
 
 #repatch_section {
@@ -241,10 +243,12 @@ tr {
     padding-top: 1rem;
 }
 
-#settingsWrapper u {
+#settingsWrapper>u {
     font-size: 1.2rem;
     margin-bottom: 1rem;
     display: inline-block;
+    background: #fff;
+    color: #000;
 }
 
 ::-webkit-scrollbar {
