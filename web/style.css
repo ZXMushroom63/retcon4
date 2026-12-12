@@ -4,11 +4,21 @@
     font-family: sans-serif;
     margin: 0;
     padding: 0;
-    transition: scale 0.1s;
-    scale: 1;
-    :hover:not(:has(:hover)):not(div,table,tr,td,#title) {
+}
+
+:root :not(canvas) {
+    :not(:has(canvas)) {
+        scale: 1;
+        transition: scale 0.1s;
+    }
+
+    &:hover:not(:has(:hover)):not(:has(canvas)):not(div, table, tr, td, #title) {
         scale: 1.015;
     }
+}
+
+input[type=color] {
+    cursor: pointer;
 }
 
 html {
@@ -16,6 +26,7 @@ html {
     overflow: hidden;
     transition: transform 0.4s;
     transform: scaleY(1);
+
     @starting-style {
         transform: scaleY(0);
     }
@@ -47,17 +58,19 @@ button:active {
 }
 
 .crt {
-    filter: saturate(25) brightness(0.47) contrast(1.8)
-        hue-rotate(var(--hueOffset)) brightness(7) url(#multi-hue-shift);
+    filter: saturate(25) brightness(0.47) contrast(1.8) hue-rotate(var(--hueOffset)) brightness(7);
 }
+
 .retain {
-    filter: brightness(calc(1 / 7))  hue-rotate(calc(-1 * var(--hueOffset)))  contrast(calc(1 / 1.8))  brightness(calc(1 / 0.47))  saturate(calc(1 / 25));
+    filter: brightness(calc(1 / 7)) hue-rotate(calc(-1 * var(--hueOffset))) contrast(calc(1 / 1.8)) brightness(calc(1 / 0.47)) saturate(calc(1 / 25));
 }
+
 :root.in_terminal canvas[data-setting=ProfilePicture] {
     z-index: 1;
 }
+
 canvas[data-setting=ProfilePicture] {
-    filter: brightness(calc(1 / 7))  hue-rotate(calc(-1 * var(--hueOffset)))  contrast(calc(1 / 1.8))  brightness(calc(1 / 0.47))  saturate(calc(1 / 25));
+    filter: brightness(calc(1 / 7)) hue-rotate(calc(-1 * var(--hueOffset))) contrast(calc(1 / 1.8)) brightness(calc(1 / 0.47)) saturate(calc(1 / 25));
     border: 1px solid grey;
     position: relative;
     z-index: 99999999999999999999;
@@ -100,12 +113,10 @@ canvas[data-setting=ProfilePicture] {
                     rgba(0, 0, 255, 0.02)); */
     background:
         linear-gradient(rgba(18, 18, 16, 0) 50%, rgba(0, 4, 4, 0.2) 50%),
-        linear-gradient(
-            90deg,
+        linear-gradient(90deg,
             rgba(255, 255, 0, 0.02),
             rgba(255, 0, 255, 0.02),
-            rgba(0, 255, 255, 0.02)
-        );
+            rgba(0, 255, 255, 0.02));
     z-index: 10001;
     background-size:
         /* 100% 5px 5px 100% */
@@ -165,6 +176,7 @@ body {
 #retcli * {
     font-family: monospace !important;
 }
+
 #retcli {
     position: fixed;
     display: block;
@@ -275,7 +287,8 @@ tr {
     margin-bottom: 1rem;
 }
 
-.game:not(.internal) *, .game:not(.internal) {
+.game:not(.internal) *,
+.game:not(.internal) {
     border-color: var(--col);
     color: var(--col);
 }
@@ -309,11 +322,9 @@ tr {
 }
 
 .game.selected {
-    background: linear-gradient(
-        293deg,
-        rgba(255, 255, 255, 0.2) 0%,
-        rgba(255, 255, 255, 0) 100%
-    );
+    background: linear-gradient(293deg,
+            rgba(255, 255, 255, 0.2) 0%,
+            rgba(255, 255, 255, 0) 100%);
 }
 
 #right {
@@ -369,14 +380,12 @@ input[type="color"] {
 input[type="checkbox"] {
     width: 4rem;
     border: 1px solid rgb(200, 200, 200);
-    filter: hue-rotate(calc(360deg - var(--hueOffset) + 20deg)) brightness(0.6)
-        contrast(50) brightness(1);
+    filter: hue-rotate(calc(360deg - var(--hueOffset) + 20deg)) brightness(0.6) contrast(50) brightness(1);
     outline: transparent;
 }
 
 :root.in_terminal input[type="checkbox"] {
-    filter: hue-rotate(calc(360deg - var(--hueOffset) + 20deg)) brightness(0.6)
-        contrast(50) brightness(0.3);
+    filter: hue-rotate(calc(360deg - var(--hueOffset) + 20deg)) brightness(0.6) contrast(50) brightness(0.3);
 }
 
 input[type="checkbox"]::checkmark {
