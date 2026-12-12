@@ -296,7 +296,7 @@ def patch_qbt_config(confpath):
         seg = txt.split("\n[")
         for s in seg:
             body = s.split("]\n")
-            subcfg = body[0].strip()
+            subcfg = body[0].strip().replace("[", "")
             if not subcfg in config:
                 config[subcfg] = {}
             rest = body[1].split("\n")
@@ -319,13 +319,12 @@ def patch_qbt_config(confpath):
     if not "LegalNotice" in config:
         config["LegalNotice"] = {}
     config["BitTorrent"]["Session\\DHTEnabled"] = "false"
-    config["BitTorrent"]["Session\\PeXEnabled"] = "false"
+    config["BitTorrent"]["Session\\PeXEnabled"] = "true"
     config["BitTorrent"]["MergeTrackersEnabled"] = "true"
-    config["BitTorrent"]["Session\\Port"] = "64265"
+    config["BitTorrent"]["Session\\Port"] = "64269"
     config["BitTorrent"]["Session\\InterfaceAddress"] = netif_ipv4
     config["AddNewTorrentDialog"]["Enabled"] = "false"
     config["GUI"]["Log\\Enabled"] = "true"
-    config["Network"]["PortForwardingEnabled"] = "false"
     config["Network"]["PortForwardingEnabled"] = "false"
     config["GUI"]["Notifications\\Enabled"] = "false"
     config["LegalNotice"]["Accepted"] = "true"
