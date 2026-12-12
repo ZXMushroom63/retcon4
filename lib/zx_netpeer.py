@@ -161,7 +161,7 @@ def theAdvertiser(window):
     server_processing = False
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
         sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-        #sock.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
+        sock.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
         while True:
             packet = bytearray()
             pair_count = 0
@@ -172,14 +172,14 @@ def theAdvertiser(window):
                 )
                 if len(packet) + len(pair) > 1400:
                     if pair_count:
-                        sock.sendto(packet, ("192.168.55.63", port)) #
+                        sock.sendto(packet, (broadcast, port)) #
                     packet = bytearray()
                     pair_count = 0
                 if len(pair) <= 1400:
                     packet.extend(pair)
                     pair_count += 1
             if pair_count:
-                sock.sendto(packet, ("192.168.55.63", port)) #
+                sock.sendto(packet, (broadcast, port)) #
             time.sleep(5)
 
 def _write(x):
@@ -316,17 +316,21 @@ def patch_qbt_config(confpath):
         config["AddNewTorrentDialog"] = {}
     if not "Preferences" in config:
         config["Preferences"] = {}
+    if not "LegalNotice" in config:
+        config["LegalNotice"] = {}
     config["BitTorrent"]["Session\\DHTEnabled"] = "false"
     config["BitTorrent"]["Session\\PeXEnabled"] = "false"
     config["BitTorrent"]["MergeTrackersEnabled"] = "true"
-    config["BitTorrent"]["Session\Port"] = "64265"
+    config["BitTorrent"]["Session\\Port"] = "64265"
     config["BitTorrent"]["Session\\InterfaceAddress"] = netif_ipv4
     config["AddNewTorrentDialog"]["Enabled"] = "false"
     config["GUI"]["Log\\Enabled"] = "true"
     config["Network"]["PortForwardingEnabled"] = "false"
+    config["Network"]["PortForwardingEnabled"] = "false"
     config["GUI"]["Notifications\\Enabled"] = "false"
+    config["LegalNotice"]["Accepted"] = "true"
     config["Application"]["InstanceName"] = "retcon4 torrenting"
-    config["Preferences"]["Advanced\confirmTorrentDeletion"] = "false"
+    config["Preferences"]["Advanced\\confirmTorrentDeletion"] = "false"
     config["Application"]["GUI\\Notifications\\TorrentAdded"] = "false"
     with open(confpath, "w") as w:
         out = ""
@@ -353,6 +357,7 @@ def start_server(window):
     root.joinpath("server-private").joinpath("qBittorrent").mkdir(exist_ok=True)
     root.joinpath("server-private").joinpath("qBittorrent").joinpath("config").mkdir(exist_ok=True)
     patch_qbt_config(root.joinpath("server-private").joinpath("qBittorrent").joinpath("config").joinpath("qBittorrent.conf"))
+    patch_qbt_config(root.joinpath("server-private").joinpath("qBittorrent").joinpath("config").joinpath("qBittorrent.ini"))
     _writeln("[63] Launching qBittorrent...")
     subprocess.Popen(
         [

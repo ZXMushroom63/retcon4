@@ -69,13 +69,30 @@ def get_nics():
                 out[interface_name].append(addr.address)
     return out
 
+def b(x):
+    return (x + 0x100) % 0x100
+
 def get_broadcast_map():
     mapper = {}
     interfaces = psutil.net_if_addrs()
     for interface_name, address_list in interfaces.items():
         for addr in address_list:
             if addr.family == socket.AF_INET:
-                mapper[addr.address] = addr.broadcast
+                if addr.broadcast != None:
+                    mapper[addr.address] = addr.broadcast
+                elif addr.netmask != None:
+                    ip = addr.address
+                    netmask = addr.netmask
+                    ipBits = list(map(int, ip.split(".")))
+                    maskBits = list(map(int, netmask.split(".")))
+                    # why are bitwise operations signed???
+                    broadcastBits = []
+                    i = 0
+                    for ipb in ipBits:
+                        broadcastBits.append(b(b(ipb & maskBits[i]) | b(~maskBits[i])))
+                        i+=1
+                    broadcast = ".".join(list(map(str, broadcastBits)))
+                    mapper[addr.address] = broadcast
     return mapper
 
 def passthrough(x):
