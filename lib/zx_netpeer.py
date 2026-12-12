@@ -221,7 +221,7 @@ def handle_cli(cmd):
         urllib.request.urlretrieve(f"http://{newest_peer}:{RETCON4_PORT}/{sha.strip()}", str(dest.absolute()))
         subprocess.Popen(
             [
-                qbt,
+                find_qbt(),
                 f"--profile={root.joinpath("server-private").absolute()}",
                 f"--save-path={root.joinpath("server-public").absolute()}",
                 f"{dest.absolute()}"
