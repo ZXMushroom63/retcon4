@@ -9,6 +9,11 @@
 html {
     --hueOffset: 0deg;
     overflow: hidden;
+    transition: transform 0.4s;
+    transform: scaleY(1);
+    @starting-style {
+        transform: scaleY(0);
+    }
 }
 
 button {
@@ -38,7 +43,7 @@ button:active {
 
 .crt {
     filter: saturate(25) brightness(0.47) contrast(1.8)
-        hue-rotate(var(--hueOffset)) brightness(7);
+        hue-rotate(var(--hueOffset)) brightness(7) url(#multi-hue-shift);
 }
 .retain {
     filter: brightness(calc(1 / 7))  hue-rotate(calc(-1 * var(--hueOffset)))  contrast(calc(1 / 1.8))  brightness(calc(1 / 0.47))  saturate(calc(1 / 25));

@@ -135,7 +135,7 @@ def on_closing():
         return False
     return True
 
-window = webview.create_window("retcon4", "app.html", js_api=Interop(), frameless=False)
+window = webview.create_window("retcon4", "app.html", js_api=Interop(), frameless=False, background_color="#000000")
 window.events.closed += on_closed
 window.events.closing += on_closing
 perfstage("WebView init")
