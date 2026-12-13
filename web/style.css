@@ -114,9 +114,9 @@ canvas[data-setting=ProfilePicture] {
     background:
         linear-gradient(rgba(18, 18, 16, 0) 50%, rgba(0, 4, 4, 0.2) 50%),
         linear-gradient(90deg,
-            rgba(255, 255, 0, 0.02),
-            rgba(255, 0, 255, 0.02),
-            rgba(0, 255, 255, 0.02));
+            rgba(255, 255, 0, 0.0202),
+            rgba(255, 0, 255, 0.0202),
+            rgba(0, 255, 255, 0.0202));
     z-index: 10001;
     background-size:
         /* 100% 5px 5px 100% */
