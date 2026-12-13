@@ -33,7 +33,7 @@ def launch_game(configPath, overrideArgs):
     env["LOVELY_MOD_DIR"] = str(gamePath.parent.joinpath("mods").absolute())
     env["EOSR_DATA_DIR"] = str(root.joinpath(".eosr").absolute())
     env["EOSR_ENABLE_LAN"] = "1"
-    env["EOSR_TRACE"] = "lifecycle"
+    env["EOSR_TRACE"] = "off"
     env["EOSR_DISPLAY_NAME"] = global_conf["Username"]
     
     if config["Settings"]["EnableMods"]:
