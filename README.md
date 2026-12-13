@@ -5,8 +5,8 @@
 - installation instructions
   - needs python 3.14 or newer, installed for all users and added to path
   - you need these packages:
-    - pywebview
-    - psutil
+    - `pywebview`
+    - `psutil`
     - install command: `python -m pip install pywebview psutil`
   - use a VPN tunnel such as Radmin or ZeroTier (needs broadcast support!), or a regular LAN
   - for LAN filesharing, install qBittorrent
