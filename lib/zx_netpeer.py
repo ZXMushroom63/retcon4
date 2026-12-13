@@ -20,7 +20,7 @@ from urllib.parse import quote, urlsplit
 from lib.settings.zx_settings import read_cfg
 from lib.utils import make_thread, root, get_broadcast_map
 RETCON4_PORT = 1337
-MTU = 1400
+MTU = 900
 
 assets = []
 registry = {}
@@ -124,6 +124,7 @@ def make_torrent(src: Path, out: Path):
     }
     out.write_bytes(bencode(metainfo))
 
+ADV_DELAY = 5
 def theAdvertiser(window):
     global assets
     global server_processing
@@ -170,17 +171,19 @@ def theAdvertiser(window):
                     relative_path.encode("utf-8") + b"\0"
                     + digest.encode("ascii") + b"\0"
                 )
-                if len(packet) + len(pair) > 1400:
+                if len(packet) + len(pair) > MTU:
                     if pair_count:
                         sock.sendto(packet, (broadcast, port)) #
+                        time.sleep(ADV_DELAY)
                     packet = bytearray()
                     pair_count = 0
-                if len(pair) <= 1400:
+                if len(pair) <= MTU:
                     packet.extend(pair)
                     pair_count += 1
             if pair_count:
                 sock.sendto(packet, (broadcast, port)) #
-            time.sleep(5)
+                time.sleep(ADV_DELAY)
+            time.sleep(1)
 
 def _write(x):
     retcli_window.evaluate_js(f"PT2write(`{x.replace("\\", "\\\\")}`)")

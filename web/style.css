@@ -12,7 +12,7 @@
         transition: scale 0.1s;
     }
 
-    &:hover:not(:has(:hover)):not(:has(canvas)):not(div, table, tr, td, #title) {
+    &:hover:not(:has(:hover)):not(:has(canvas,#retcli)):not(div, table, tr, td, #title, #retcli) {
         scale: 1.015;
     }
 }
@@ -24,7 +24,7 @@ input[type=color] {
 html {
     --hueOffset: 0deg;
     overflow: hidden;
-    transition: transform 0.4s;
+    transition: transform 0.75s;
     transform: scaleY(1);
 
     @starting-style {
