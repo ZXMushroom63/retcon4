@@ -1,24 +1,14 @@
 # RECLICK
-All-in-one userfriendly GUI for GSE/GBE games, automatically managing Photon for you.
+### all-in-one user-friendly GUI for GSE/GBE games on Windows + Linux
+<img src="web/static/gui_demo.png" alt="photo of the retcon4 gui, featuring a use of heavy screen shaders" width=450><br>
 
-- needs python 3.14 or newer
-- you need these packages:
+- installation instructions
+  - needs python 3.14 or newer, installed for all users and added to path
+  - you need these packages:
     - pywebview
     - psutil
-
-- FRIDA SUPPORT
-    - `python -m pip install frida-tools` (used for CLR hooking)
-
-- Features:
-    - autodetects games and their features
-    - automatically handles usernames and userIDs
-    - easy VLAN fixes for windows (instant firewall rules, broadcast routing)
-    - linux and windows support
-    - one-click self-hosting for photon v4 and v5
-        - photon v5 requires the python frida-tools package to be installed
-        - photon v5 does not work on linux for now
-        - photon v4 on linux requires .NET from microsoft to be installed (winetricks recommended)
-    - autopatches PhotonServerSettings
-    - custom vulkan icd settings on linux
-- Todo: 
-    - Autopatch PhotonRedirector
+    - install command: `python -m pip install pywebview psutil`
+  - use a VPN tunnel such as Radmin or ZeroTier (needs broadcast support!), or a regular LAN
+  - for LAN filesharing, install qBittorrent
+  - to install, just [download the repo](https://github.com/ZXMushroom63/retcon4/archive/refs/heads/main.zip) and extract it somewhere!
+  - use `launch.bat` if on windows, or `launch.sh` if on linux
