@@ -1,3 +1,5 @@
+# DEPRECATED!
+
 from pathlib import Path
 from urllib.parse import quote
 import os
