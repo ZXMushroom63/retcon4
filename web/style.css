@@ -24,12 +24,8 @@ input[type=color] {
 html {
     --hueOffset: 0deg;
     overflow: hidden;
-    transition: transform 0.75s;
-    transform: scaleY(1);
-
-    @starting-style {
-        transform: scaleY(0);
-    }
+    transition: transform 0.2s cubic-bezier(0.075, 0.82, 0.165, 1);
+    transform: scaleY(0);
 }
 
 button {

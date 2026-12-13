@@ -10,7 +10,8 @@
 
 <body class="crt">
     <div id="top_bar">
-        <h1 id="title" class="glowy">retcon4</h1><small style="background: transparent;">&nbsp;[u6]</small>
+        <h1 id="title" class="glowy">retcon4</h1>
+        <small style="background: transparent;">&nbsp;[u7]</small>
     </div>
     <div id="repatch_section">
         <button id="uplink_btn">p2p</button>
@@ -68,6 +69,9 @@
 
                         gui color:
                         <input type="number" min="0" max="360" data-setting="RetconHue" /><br />
+
+                        gui volume %:
+                        <input type="number" min="0" max="100" data-setting="RetconSound" /><br />
 
                         disable shaders:
                         <input type="checkbox" data-setting="NoShaders" /><br />
@@ -133,6 +137,7 @@
     <script src="web/scripts/lib/colorops.js"></script>
     <script src="web/scripts/lib/valueshim.js"></script>
     <script src="web/scripts/lib/logging.js"></script>
+    <script src="web/scripts/synth.js"></script>
     <script src="web/scripts/update_nic_list.js"></script>
     <script src="web/scripts/loading.js"></script>
     <script src="web/scripts/loading_game.js"></script>
@@ -177,6 +182,7 @@
         }
         addEventListener("load", init);
         async function init() {
+            document.documentElement.style.setProperty("transform", "scaleY(1)");
             await waitForPywebview();
             has_frida = await window.pywebview.api.has_frida();
             await draw_vk_list();

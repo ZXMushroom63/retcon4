@@ -204,6 +204,15 @@ Setting(
 )
 
 Setting(
+    "RetconSound",
+    MAINSETTING_DEFINITIONS,
+    "int",
+    lambda x: x >= 0 and x <= 100,
+    lambda _: 25,
+    lambda x: x
+)
+
+Setting(
     "NoShaders",
     MAINSETTING_DEFINITIONS,
     "bool",

@@ -1,6 +1,10 @@
 async function load_cfg(inCf) {
     const conf = inCf || (await window.pywebview.api.read_cfg());
     await update_nic_list();
+    retconVolume = conf["RetconSound"]/100;
+    if (!isFinite(retconVolume)) {
+        retconVolume = 0;
+    }
     if (conf["NoShaders"]) {
         document.documentElement.classList.add("no_shaders");
         document.documentElement.style.setProperty("--hueOffset", "0deg");
