@@ -5,108 +5,65 @@ from lib.patches.base_patch import BasePatch
 from lib.zx_modding import get_modprofiles
 
 class GaleProfileApplyPatch(BasePatch):
-    def _safe_is_symlink(self, path: Path) -> bool:
-        try:
-            return path.is_symlink()
-        except OSError:
-            return False
-
-    def _safe_lstat(self, path: Path):
-        try:
-            return path.lstat()
-        except OSError:
-            return None
-
-    def _link_or_copy(self, src: Path, dst: Path) -> None:
-        try:
-            os.link(src, dst)
-        except OSError:
-            shutil.copy2(src, dst)
-
     def patch_impl(self, search_dir, global_conf, game_conf) -> bool:
-        root_dir = Path(search_dir)
-        if not root_dir.exists():
-            print(f"Search directory does not exist: {root_dir}")
-            return False
-
-        for dirpath, _, filenames in os.walk(root_dir, followlinks=False):
-            current_dir = Path(dirpath)
+        # remove all hardlinks (needed for all stages)
+        # TODO: add diff-check optimisation, to skip repatching the same thing for no reason
+        for dirpath, _, filenames in os.walk(search_dir, followlinks=False):
             for filename in filenames:
-                filepath = current_dir / filename
-                if self._safe_is_symlink(filepath):
-                    continue
-                stat_info = self._safe_lstat(filepath)
-                if stat_info is not None and stat_info.st_nlink > 1:
-                    try:
-                        filepath.chmod(stat_info.st_mode | 0o200)
-                        filepath.unlink()
-                    except OSError as exc:
-                        print(f"Failed to remove hardlinked file {filepath}: {exc}")
-
-        marker_dirs: set[Path] = set()
-        for marker in list(root_dir.rglob("retcon_hardlink")):
-            if marker.is_file() or self._safe_is_symlink(marker):
-                marker_dirs.add(marker.parent)
-                try:
-                    os.chmod(marker, 0o666)
-                    marker.unlink()
-                except OSError as exc:
-                    print(f"Failed to remove marker {marker}: {exc}")
-
-        for dirpath, dirnames, filenames in os.walk(root_dir, topdown=False, followlinks=False):
-            current_dir = Path(dirpath)
-            if current_dir == root_dir:
-                continue
-            if current_dir in marker_dirs and not dirnames and not filenames:
-                try:
-                    current_dir.rmdir()
-                except OSError:
-                    pass
-
+                filepath = Path(dirpath) / filename
+                if not filepath.is_symlink() and filepath.lstat().st_nlink > 1:
+                    filepath.unlink()
+        
+        for res in search_dir.rglob("retcon_hardlink"):
+            try:
+                shutil.rmtree(res.parent)
+            except:
+                pass
+        
         profile_id = game_conf["Settings"]["GaleProfile"]
+        
         if profile_id == "None":
-            return True
-
-        app_id = str(game_conf["AppID"])
+            return True #our job here is done
+        
         profilesdb = get_modprofiles()
-        if app_id not in profilesdb:
-            print(f"Profile id {profile_id} not found on {app_id}")
+        if not (str(game_conf["AppID"]) in profilesdb):
+            print(f"Profile id {profile_id} not found on {game_conf["AppID"]}")
             return True
-
-        profile_wrapper = profilesdb[app_id]
-        container_path = Path(profile_wrapper["container"]) / profile_id
+        
+        profile_wrapper = profilesdb[str(game_conf["AppID"])]
+        
+        container_path = Path(profile_wrapper["container"]).joinpath(profile_id)
         if not container_path.exists():
-            print(f"Profile id {profile_id} not found on {app_id}")
+            print(f"Profile id {profile_id} not found on {game_conf["AppID"]}")
             return True
-
-        mod_entries = list(container_path.rglob("*"))
-
-        for modfile in mod_entries:
-            rel_path = modfile.relative_to(container_path)
-            target_path = root_dir / rel_path
-            target_dir = target_path if modfile.is_dir() else target_path.parent
-
-            try:
-                target_dir.mkdir(parents=True, exist_ok=True)
-                marker_path = target_dir / "retcon_hardlink"
-                if not marker_path.exists():
-                    marker_path.touch()
-            except OSError as exc:
-                print(f"Failed to prepare directory {target_dir}: {exc}")
-
-        for modfile in mod_entries:
-            if not modfile.is_file():
+        
+        modfiles = container_path.rglob("*")
+        for modfile in modfiles:
+            relativePosition = modfile.relative_to(container_path)
+            #print(relativePosition)
+            endPosition = search_dir.joinpath(modfile.relative_to(container_path))
+            if modfile.is_dir():
+                try:
+                    os.makedirs(endPosition, exist_ok=False)
+                    open(endPosition.joinpath("retcon_hardlink"), 'w').close()
+                except Exception as e:
+                    pass
+            else:
+                try:
+                    os.makedirs(endPosition.parent, exist_ok=False)
+                    open(endPosition.parent.joinpath("retcon_hardlink"), 'w').close()
+                except Exception as e:
+                    pass
+            if endPosition.exists():
+                #print(f"Skipping {relativePosition}")
                 continue
-
-            rel_path = modfile.relative_to(container_path)
-            end_position = root_dir / rel_path
-
-            if end_position.exists() or self._safe_is_symlink(end_position):
-                continue
-
             try:
-                self._link_or_copy(modfile, end_position)
-            except OSError as exc:
-                print(f"Failed to apply mod file {rel_path}: {exc}")
-
+                os.link(modfile.absolute(), endPosition.absolute())
+                #print(f"Linked: {relativePosition}")
+            except:
+                pass
+        
+        # KEEP any manually places files and structures
+        # additive merge files for the profile using os.link(), skipping real files
+        # this way, it is easy for users to mod mods or add overrides
         return True
