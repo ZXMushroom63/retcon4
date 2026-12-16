@@ -324,7 +324,12 @@ def patch_qbt_config(confpath):
     config["BitTorrent"]["Session\\DHTEnabled"] = "false"
     config["BitTorrent"]["Session\\PeXEnabled"] = "true"
     config["BitTorrent"]["MergeTrackersEnabled"] = "true"
+    config["BitTorrent"]["Session\\MaxUploads"] = "-1"
+    config["BitTorrent"]["Session\\MaxUploadsPerTorrent"] = "-1"
+    config["BitTorrent"]["Session\\QueueingSystemEnabled"] = "false"
+    config["BitTorrent"]["Session\\SeedChokingAlgorithm"] = "RoundRobin"
     config["BitTorrent"]["Session\\Port"] = "64269"
+    config["BitTorrent"]["Session\\SSL\\Port"] = "64268"
     config["BitTorrent"]["Session\\InterfaceAddress"] = netif_ipv4
     config["AddNewTorrentDialog"]["Enabled"] = "false"
     config["GUI"]["Log\\Enabled"] = "true"
