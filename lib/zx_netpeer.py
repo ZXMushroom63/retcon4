@@ -144,6 +144,12 @@ def theAdvertiser(window):
     for path in files:
         if not path.is_file():
             continue
+        if not search_path.joinpath(path.relative_to(base_path)).with_name(path.name.replace(".torrent", "")).exists():
+            try:
+                path.unlink()
+            except:
+                print("unlink failed: " + path.name)
+            continue
         subprocess.Popen(
             [
                 qbt,
