@@ -1,3 +1,4 @@
+import os
 import sys
 import random
 from collections.abc import Iterable
@@ -157,6 +158,43 @@ def get_vk_icd_files():
         out[str(icd)] = name
     vk_cache = out
     return out
+
+hardlink_support_level = None
+def are_hardlinks_supported():
+    global hardlink_support_level
+    if hardlink_support_level != None:
+        return hardlink_support_level
+    path1 = root.joinpath("__TEMP_RTC_HARDLINKCHK1.txt")
+    path2 = root.joinpath("__TEMP_RTC_HARDLINKCHK2.txt")
+    try:
+        path1.unlink()
+    except:
+        pass
+    try:
+        path2.unlink()
+    except:
+        pass
+    with open(path1, "w") as f:
+        f.write("_testdata")
+    try:
+        os.link(path1, path2)
+    except:
+        hardlink_support_level = False
+        try:
+            path1.unlink()
+        except:
+            pass
+        return hardlink_support_level
+    hardlink_support_level = path2.stat().st_nlink > 1
+    try:
+        path1.unlink()
+    except:
+        pass
+    try:
+        path2.unlink()
+    except:
+        pass
+    return hardlink_support_level
 
 last_stage = datenow()
 def perfstage(name):

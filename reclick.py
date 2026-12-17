@@ -73,6 +73,9 @@ class Interop:
     def networking_supported(self):
         return zx_netsvc.networking_supported()
     
+    def hardlinks_supported(self):
+        return utils.are_hardlinks_supported()
+    
     def start_netsvc(self):
         zx_netpeer.start_server(window)
 

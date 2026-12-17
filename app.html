@@ -167,6 +167,7 @@
         };
 
         let has_frida = false;
+        let has_hardlinks = true;
         let selectedGame = null;
         let icdmap = {};
         async function draw_vk_list() {
@@ -185,6 +186,7 @@
             document.documentElement.style.setProperty("transform", "scaleY(1)");
             await waitForPywebview();
             has_frida = await window.pywebview.api.has_frida();
+            has_hardlinks = await window.pywebview.api.hardlinks_supported();
             await draw_vk_list();
             await update_games_internal();
             modprofiles = await window.pywebview.api.get_mods();
@@ -413,17 +415,25 @@
                 if (settingTarget) {
                     if (ent[0] === "GaleProfile") {
                         settingTarget.innerHTML = "";
-                        const modprofile = modprofiles[
+                        let defaultModprofile = { profiles: ["None"], slug: null };
+                        let modprofile = modprofiles[
                             "" + obj["AppID"]
-                        ] || { profiles: ["None"], slug: null };
+                        ] || defaultModprofile;
+                        if (!has_hardlinks) {
+                            modprofile = defaultModprofile;
+                        }
                         document.querySelector(
                             "#gale_about",
-                        ).style.display = modprofile.slug
+                        ).style.display = (modprofile.slug || !has_hardlinks)
                                 ? "block"
                                 : "none";
                         if (modprofile.slug) {
                             document.querySelector("#gale_from").innerText =
                                 `(reading from ${modprofile.slug})`;
+                        }
+                        if (!has_hardlinks) {
+                            document.querySelector("#gale_from").innerText =
+                                `(error: drive uses unsupported filesystem)`;
                         }
                         modprofile.profiles.forEach((name, i) => {
                             const option = document.createElement("option");

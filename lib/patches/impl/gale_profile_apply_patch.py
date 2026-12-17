@@ -3,9 +3,13 @@ import os
 import shutil
 from lib.patches.base_patch import BasePatch
 from lib.zx_modding import get_modprofiles
+from lib.utils import are_hardlinks_supported
 
 class GaleProfileApplyPatch(BasePatch):
     def patch_impl(self, search_dir, global_conf, game_conf) -> bool:
+        if not are_hardlinks_supported():
+            print("This filesystem does not support hardlinks!")
+            return False
         # remove all hardlinks (needed for all stages)
         # TODO: add diff-check optimisation, to skip repatching the same thing for no reason
         for dirpath, _, filenames in os.walk(search_dir, followlinks=False):

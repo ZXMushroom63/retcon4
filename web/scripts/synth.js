@@ -75,7 +75,7 @@ addEventListener("keydown", (e) => {
     bsource.connect(r4s_gain); //r4s_panner
     bsource.start(r4s_ctx.currentTime);
     console.log("buffer source queued");
-    r4s_gain.gain.setValueAtTime(retconVolume * 0.4 * (e.repeat ? 0.7 : 1), 0);
+    r4s_gain.gain.setValueAtTime(retconVolume * 0.65 * (e.repeat ? 0.7 : 1), 0);
     // the panner code makes me deeply uncomfortable :p
     // r4s_panner.positionX.setTargetAtTime(lerp(-3, 3, Math.random()), r4s_ctx.currentTime, 0.05);
     // r4s_panner.positionZ.setTargetAtTime(lerp(-3, 3, Math.random()), r4s_ctx.currentTime, 0.05);
