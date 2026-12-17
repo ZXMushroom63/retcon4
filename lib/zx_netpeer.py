@@ -42,7 +42,7 @@ class AssetHandler(BaseHTTPRequestHandler):
         if relative_path is None:
             self.send_error(404)
             return
-        file_path = root.joinpath("server-public") / relative_path
+        file_path = root.joinpath("server-private").joinpath("torrent_cache") / relative_path
         if not file_path.is_file():
             self.send_error(404)
             return
@@ -130,15 +130,16 @@ def theAdvertiser(window):
     global server_processing
     qbt = find_qbt()
     cfg = read_cfg()
-    base_path = root.joinpath("server-public")
+    base_path = root.joinpath("server-private").joinpath("torrent_cache")
     broadcast = get_broadcast_map()[cfg["HostAddress"]]
     print("Using broadcast address: " + broadcast)
     port = RETCON4_PORT
-    archives: list[Path] = [match.absolute() for pattern in ("*.7z", "*.zip", "*.xz", "*.tar.gz") for match in base_path.rglob(pattern) if match.is_file()]
+    search_path = root.joinpath("server-public")
+    archives: list[Path] = [match.absolute() for pattern in ("*.7z", "*.zip", "*.xz", "*.tar.gz") for match in search_path.rglob(pattern) if match.is_file()]
     for archive in archives:
-        if not archive.parent.joinpath(archive.name + ".torrent").exists():
+        if not base_path.joinpath(archive.name + ".torrent").exists():
             _writeln(f"building .torrent for: {archive.stem}")
-            make_torrent(archive, archive.with_name(archive.name + ".torrent"))
+            make_torrent(archive, base_path.joinpath(archive.relative_to(search_path)).with_name(archive.name + ".torrent"))
     files = list(base_path.rglob("*.torrent"))
     for path in files:
         if not path.is_file():
@@ -208,7 +209,7 @@ def handle_cli(cmd):
         _writeln(f"+download requested for {sha[0:7]}...")
         _writeln(f"  AKA: \"{registry[sha]["filename"]}\"")
         _writeln("  FROM: " + ", ".join(registry[sha]["advertisers"].keys()))
-        dest = root.joinpath("server-public").joinpath(registry[sha]["filename"])
+        dest = root.joinpath("server-private").joinpath("torrent_cache").joinpath(registry[sha]["filename"])
         advertisers = registry[sha]["advertisers"]
         newest_peer = max(advertisers, key=advertisers.get)
         _writeln(f"  USING: {newest_peer}: {int(time.time() - advertisers[newest_peer])}s old")
@@ -362,6 +363,7 @@ def start_server(window):
     root.joinpath("server-public").mkdir(exist_ok=True)
     root.joinpath("server-private").mkdir(exist_ok=True)
     root.joinpath("server-private").joinpath("qBittorrent").mkdir(exist_ok=True)
+    root.joinpath("server-private").joinpath("torrent_cache").mkdir(exist_ok=True)
     root.joinpath("server-private").joinpath("qBittorrent").joinpath("config").mkdir(exist_ok=True)
     patch_qbt_config(root.joinpath("server-private").joinpath("qBittorrent").joinpath("config").joinpath("qBittorrent.conf"))
     patch_qbt_config(root.joinpath("server-private").joinpath("qBittorrent").joinpath("config").joinpath("qBittorrent.ini"))
