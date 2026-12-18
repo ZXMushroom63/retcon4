@@ -126,7 +126,7 @@ async function startpage() {
     while (true) {
         await rl.read("> Launch? (press enter)\n");
         await sleep(100);
-        term.writeln("Using interface: " + [...document.querySelectorAll("select[data-setting=HostAddress] option")].find(x=>x.value===document.querySelector("select[data-setting=HostAddress]").value).innerText);
+        term.writeln("Using interface: " + ([...document.querySelectorAll("select[data-setting=HostAddress] option")].find(x=>x.value===document.querySelector("select[data-setting=HostAddress]").value)?.innerText || "INVALID INTERFACE."));
         let res = "n";
         try {
             res = await rl.read("> Confirm this is the correct interface [Y/n]\n");
