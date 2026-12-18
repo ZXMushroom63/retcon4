@@ -437,6 +437,7 @@ select {
 
 button.disabled {
     opacity: 55%;
+    text-decoration: line-through;
 }
 
 #settings_divider {

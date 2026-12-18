@@ -61,6 +61,10 @@ addEventListener("keydown", (e) => {
     } else {
         repeat_combo = 0;
     }
+    triggerSfx(e);
+    
+}, true);
+function triggerSfx(e) {
     r4s_ctx.resume();
     const bsource = r4s_ctx.createBufferSource();
     if (Math.abs(repeat_combo) > 6) {
@@ -80,9 +84,13 @@ addEventListener("keydown", (e) => {
     // r4s_panner.positionX.setTargetAtTime(lerp(-3, 3, Math.random()), r4s_ctx.currentTime, 0.05);
     // r4s_panner.positionZ.setTargetAtTime(lerp(-3, 3, Math.random()), r4s_ctx.currentTime, 0.05);
     // r4s_panner.positionY.setTargetAtTime(lerp(-3, 3, Math.random()), r4s_ctx.currentTime, 0.05);
-    //r4s_gain.gain.setTargetAtTime(0, r4s_ctx.currentTime, 0.05);
-}, true);
+}
 
 addEventListener("click", () => {
     r4s_ctx.resume();
+});
+
+addEventListener("mousedown", (e) => {
+    repeat_combo = 0;
+    triggerSfx(e);
 });
