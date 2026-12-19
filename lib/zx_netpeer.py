@@ -260,10 +260,14 @@ def tui_loop():
         time.sleep(0.04)
         peers = set()
         listings = registry.keys()
-        for listing in listings:
+        sorted_listings = sorted(
+            listings,
+            key=lambda listing: registry[listing]["filename"].casefold(),
+        )
+        for listing in sorted_listings:
             asset = registry[listing]
             peers.update(asset["advertisers"])
-            _writeln(f"  \x1b]8;;dl:{listing}\x07{asset["filename"]}\x1b]8;;\x07 [M{len(asset["advertisers"])}]");
+            _writeln(f"  \x1b]8;;dl:{listing}\x07{asset["filename"]}\x1b]8;;\x07 [M{len(asset["advertisers"])}]")
             time.sleep(0.04)
         _writeln(f"] peers: {", ".join(peers)}")
         _writeln(f"] refresh cycle: 10 seconds  \x1b]8;;freeze\x07(freeze)\x1b]8;;\x07")
